@@ -3,10 +3,18 @@ public class Pilha
     int tamanho, topo;
     int vetor [];
     
-    public Pilha(int tam){
+    private Pilha(int tam){
         this.tamanho = tam;
         this.topo = -1;
         this.vetor = new int[tam];
+    }
+    
+    public static Pilha CriarPilha(int tam){
+        if(tam <= 0){
+            throw new IllegalArgumentException("O tamanho da pilha deve ser maior que zero");
+        } else {
+            return new Pilha(tam);
+        }
     }
     
     private boolean PilhaVazia(){
@@ -28,6 +36,8 @@ public class Pilha
     public void Empilhar(int numero){
         if(PilhaCheia()){
             System.out.println("Pilha Cheia!");
+        } else if(numero < 0){
+            throw new IllegalArgumentException("Você não pode empilhar numeros negativos. Isso é só por que eu quero.");
         } else {
             topo += 1;
             vetor[topo] = numero;
@@ -38,7 +48,7 @@ public class Pilha
         
         if(PilhaVazia()){
             System.out.println("Pilha Vazia!");
-            return -7;
+            return 0;
             
         } else {
             int auxiliar = vetor[topo];

@@ -2,7 +2,7 @@ public class Main
 {
 	public static void main(String[] args) {
 	    
-		Pilha pilhaDeTeste = new Pilha(5);
+		Pilha pilhaDeTeste = Pilha.CriarPilha(5);
 		
 		int desempilhado;
 		desempilhado = pilhaDeTeste.Desempilhar();
